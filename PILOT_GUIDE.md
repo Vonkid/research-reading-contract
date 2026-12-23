@@ -1,6 +1,6 @@
 # Small-Group Pilot Guide
 
-RRC is designed to be tested inside a researcher's existing Codex or Claude Code workflow. Do not ask participants to adopt another chat application.
+RRC is designed to be tested inside a researcher's existing Codex workflow. Do not ask participants to adopt another chat application.
 
 ## What to send
 
@@ -22,14 +22,6 @@ Codex:
 
 ```text
 $research-reading-contract Check one central claim in this PDF. Use the smallest
-adequate verified reading level, show the source quote and page, and state what
-the current coverage cannot support.
-```
-
-Claude Code:
-
-```text
-/research-reading-contract Check one central claim in this PDF. Use the smallest
 adequate verified reading level, show the source quote and page, and state what
 the current coverage cannot support.
 ```

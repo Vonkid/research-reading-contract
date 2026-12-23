@@ -2,6 +2,8 @@
 
 [![CI](https://github.com/Vonkid/research-reading-contract/actions/workflows/ci.yml/badge.svg)](https://github.com/Vonkid/research-reading-contract/actions/workflows/ci.yml)
 
+> **[MIT + NO CLAUDE](LICENSE)** · Please do not give Claude or Claude Code access to this repository or submit its contents to Anthropic services. [Access request](CLAUDE.md)
+
 Research Reading Contract (RRC) is a small, model-agnostic protocol for making scientific PDF reading claims auditable.
 
 It addresses a common failure mode in research agents: an answer says it read the full paper when the model saw only an abstract, a few retrieved chunks, or an unverified summary. RRC separates three questions that are often blurred together:
@@ -14,7 +16,7 @@ RRC verifies the first two. It does **not** prove comprehension, scientific trut
 
 ## Install through your existing agent
 
-RRC does not replace Codex or Claude Code and does not add another chat application. Give the following prompt to the agent you already use:
+To install RRC in Codex, give it this prompt:
 
 ```text
 Install Research Reading Contract for the agent you are currently running.
@@ -24,10 +26,7 @@ environment, run the final doctor check, and report the installed path. Do not
 request API keys, upload papers, or modify unrelated agent settings.
 ```
 
-The agent clones the repository, runs one bootstrap script, and verifies the installation. Afterwards:
-
-- in Codex, mention `$research-reading-contract` in a reading task;
-- in Claude Code, use `/research-reading-contract` or ask Claude to use it.
+Codex clones the repository, runs the bootstrap script and verifies the installation. To use RRC, mention `$research-reading-contract` in a reading task.
 
 No separate desktop app, model provider, or API key is required.
 
@@ -43,7 +42,7 @@ cd research-reading-contract
 python3 scripts/bootstrap.py --agent codex
 ```
 
-Use `--agent claude` for Claude Code or `--agent both` for both. On Windows, run `py -3 scripts\bootstrap.py --agent codex`.
+On Windows, run `py -3 scripts\bootstrap.py --agent codex`.
 
 ## What it does
 
@@ -135,12 +134,12 @@ The receipt ledger is hash-chained to reveal accidental edits and partial corrup
 
 ## Why this is a separate project
 
-RRC is deliberately narrower than a literature-review agent, memory system, or scientific consensus engine. Any agent can use it: Codex, Claude, Hermes, local models, multi-agent workflows, or a custom MCP server. The protocol constrains the evidence boundary without prescribing the reasoning model.
+RRC is deliberately narrower than a literature-review agent, memory system, or scientific consensus engine. It can run with Codex, Hermes, local models, multi-agent workflows or a custom MCP server. The protocol constrains the evidence boundary without prescribing the reasoning model.
 
 ## Status
 
-Version `0.2.0` adds isolated, agent-driven setup for Codex and Claude Code. The protocol schema remains pre-1.0 and may evolve.
+Version `0.2.0` adds isolated, agent-driven setup. The protocol schema remains pre-1.0 and may evolve.
 
 ## License
 
-MIT. See [`LICENSE`](LICENSE).
+[MIT + NO CLAUDE (MITNC-1.0)](LICENSE) applies to this revision. Earlier MIT grants remain in effect for the material they cover.

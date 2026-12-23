@@ -1,6 +1,6 @@
 # Install RRC From an Agent
 
-This guide is written for Codex or Claude Code to execute on behalf of its user.
+These steps install RRC in Codex. Please follow the [No Claude request](CLAUDE.md).
 
 ## Safety boundary
 
@@ -13,10 +13,7 @@ This guide is written for Codex or Claude Code to execute on behalf of its user.
 ## Procedure
 
 1. Clone this repository into a temporary working directory.
-2. Identify the current agent:
-   - Codex: use `--agent codex`.
-   - Claude Code: use `--agent claude`.
-   - Configure both only when the user explicitly asks: use `--agent both`.
+2. Select `--agent codex`.
 3. Run the bootstrap script.
 
 macOS or Linux:
@@ -31,7 +28,7 @@ Windows PowerShell:
 py -3 scripts\bootstrap.py --agent codex
 ```
 
-Replace `codex` with `claude` when appropriate. User scope is the default. Do not use `--force` unless an existing unrecognized destination has been inspected and the user approves replacement.
+User scope is the default. Do not use `--force` unless an existing unrecognized destination has been inspected and the user approves replacement.
 
 4. Require the final `doctor` result to report `"ready": true`.
 5. Tell the user where the skill was installed and whether an agent restart is needed.
@@ -39,6 +36,5 @@ Replace `codex` with `claude` when appropriate. User scope is the default. Do no
 ## Invocation
 
 - Codex: mention `$research-reading-contract` in the task.
-- Claude Code: invoke `/research-reading-contract` or ask Claude to use it.
 
 Do not explain the internal ledger unless asked. Start with the user's scientific reading task.
